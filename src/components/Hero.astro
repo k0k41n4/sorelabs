@@ -1,0 +1,109 @@
+---
+// src/components/Hero.astro — 100% Pure Tailwind CSS
+---
+
+<section
+  id="hero"
+  class="relative isolate flex min-h-[calc(100vh-5rem)] items-center justify-center overflow-hidden px-6 py-20 lg:px-10 lg:py-28"
+>
+  <!-- Ambient Radial Glow (#FF9500/15) berdenyut pelan di belakang headline -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF9500]/15 blur-[120px] animate-pulse-glow sm:h-[580px] sm:w-[760px]"
+  ></div>
+
+  <div class="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+    <!-- 1. Pill Badge Atas -->
+    <div
+      style="animation-delay: 60ms;"
+      class="opacity-0 animate-fade-up mb-8 inline-flex items-center gap-2.5 rounded-full border border-obsidian-border bg-obsidian-card/90 px-4 py-1.5 backdrop-blur-sm"
+    >
+      <span class="relative flex h-2.5 w-2.5">
+        <span
+          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF9500] opacity-75"
+        ></span>
+        <span
+          class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF9500]"
+        ></span>
+      </span>
+      <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-cream uppercase">
+        AI AUTOMATION COMPANY
+      </span>
+    </div>
+
+    <!-- 2. Headline Utama (2 Baris Kontras Tinggi) -->
+    <h1
+      style="animation-delay: 160ms;"
+      class="opacity-0 animate-fade-up max-w-4xl text-5xl font-extrabold tracking-tight uppercase leading-[0.94] sm:text-7xl lg:text-[84px]"
+    >
+      <span class="block text-cream">KAMI MERAKIT</span>
+      <span class="mt-1 block text-[#FF9500]">MESIN OTOMASI AI.</span>
+    </h1>
+
+    <!-- 3. Sub-headline -->
+    <p
+      style="animation-delay: 280ms;"
+      class="opacity-0 animate-fade-up mt-7 max-w-2xl text-base font-normal leading-relaxed text-muted sm:text-lg lg:text-xl"
+    >
+      Micro-tools kecerdasan buatan yang cepat, spesifik, dan langsung pakai. Tanpa langganan mahal, tanpa ribet bikin akun—cukup bayar saat butuh.
+    </p>
+
+    <!-- 4. 2 Tombol CTA (Hover Lift & Glow) -->
+    <div
+      style="animation-delay: 390ms;"
+      class="opacity-0 animate-fade-up mt-10 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row"
+    >
+      <!-- Tombol Utama -->
+      <a
+        href="https://oracle.sorelabs.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#FF9500] px-7 py-4 text-xs font-extrabold tracking-[0.1em] text-[#0B0A09] uppercase transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-[#FFAA2B] hover:shadow-[0_14px_34px_-6px_rgba(255,149,0,0.45)] active:translate-y-0 sm:w-auto"
+      >
+        <span class="link-roll">
+          <span data-text="COBA TAROT AI — RP 5.000">COBA TAROT AI — RP 5.000</span>
+        </span>
+        <span
+          aria-hidden="true"
+          class="text-sm font-bold transition-transform duration-300 group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </a>
+
+      <!-- Tombol Sekunder -->
+      <a
+        href="#ecosystem"
+        class="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cream/20 bg-obsidian-card/40 px-7 py-4 text-xs font-bold tracking-[0.1em] text-cream uppercase backdrop-blur-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-cream/50 hover:bg-cream/5 active:translate-y-0 sm:w-auto"
+      >
+        <span class="link-roll">
+          <span data-text="JELAJAHI EKOSISTEM">JELAJAHI EKOSISTEM</span>
+        </span>
+        <span
+          aria-hidden="true"
+          class="text-sm transition-transform duration-300 group-hover:translate-y-0.5"
+        >
+          ↓
+        </span>
+      </a>
+    </div>
+
+    <!-- 5. Trust Strip di Bawah Tombol -->
+    <div
+      style="animation-delay: 500ms;"
+      class="opacity-0 animate-fade-up mt-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-obsidian-border/80 pt-6 font-mono text-xs text-muted sm:text-[13px]"
+    >
+      <span class="inline-flex items-center gap-1.5 text-cream/85">
+        <span>⚡</span> Instan Tanpa Daftar
+      </span>
+      <span class="text-obsidian-border select-none">•</span>
+      <span class="inline-flex items-center gap-1.5 text-cream/85">
+        <span>💳</span> Pembayaran QRIS Otomatis
+      </span>
+      <span class="text-obsidian-border select-none">•</span>
+      <span class="inline-flex items-center gap-1.5 text-cream/85">
+        <span>🤖</span> Ditenagai Gemini AI
+      </span>
+    </div>
+  </div>
+</section>

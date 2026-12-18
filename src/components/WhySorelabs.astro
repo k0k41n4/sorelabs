@@ -1,0 +1,76 @@
+---
+// src/components/WhySorelabs.astro — 100% Pure Tailwind CSS
+const pillars = [
+  {
+    number: '01',
+    title: 'Pay-Per-Use, Bukan Jebakan Langganan',
+    description:
+      'Anda hanya membayar untuk hasil yang Anda pakai hari ini. Tidak ada tagihan bulanan tersembunyi.',
+  },
+  {
+    number: '02',
+    title: 'Satu Alat, Satu Solusi Tajam',
+    description:
+      'Kami membuang fitur gemuk yang membingungkan. Setiap alat fokus pada satu hasil dengan akurasi maksimal.',
+  },
+  {
+    number: '03',
+    title: 'Infrastruktur Edge Kecepatan Tinggi',
+    description:
+      'Berjalan di jaringan global Cloudflare dan model Gemini terbaru untuk respons secepat kilat.',
+  },
+];
+---
+
+<section
+  id="why-sorelabs"
+  class="relative border-t border-obsidian-border/70 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl">
+    <!-- Section Header -->
+    <div class="reveal max-w-2xl">
+      <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#FF9500] uppercase">
+        <span>/ CORE ARCHITECTURE</span>
+      </div>
+      <h2 class="text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl">
+        KENAPA SORELABS?
+      </h2>
+    </div>
+
+    <!-- 3 Pillars Grid with Giant Watermark Numbers -->
+    <div class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+      {
+        pillars.map((pillar, index) => (
+          <article
+            data-delay={index * 110}
+            class="reveal group relative overflow-hidden rounded-2xl border border-obsidian-border bg-obsidian-card p-8 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-[#FF9500]/60 sm:p-9"
+          >
+            {/* Giant Watermark Number */}
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-3 -top-6 select-none font-mono text-[116px] font-extrabold leading-none tracking-tighter text-cream/[0.035] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:text-[#FF9500]/[0.12] sm:text-[132px]"
+            >
+              {pillar.number}
+            </span>
+
+            <div class="relative z-10 flex h-full flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs font-bold tracking-[0.16em] text-[#FF9500]">
+                  /{pillar.number}
+                </span>
+
+                <h3 class="mt-6 text-xl font-extrabold leading-snug tracking-tight text-cream transition-colors duration-300 group-hover:text-[#FF9500] sm:text-2xl">
+                  {pillar.title}
+                </h3>
+
+                <p class="mt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
+                  {pillar.description}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

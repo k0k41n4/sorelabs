@@ -1,0 +1,285 @@
+---
+// src/components/Footer.astro — 100% Pure Tailwind CSS & Zero Deadlinks
+const currentYear = new Date().getFullYear();
+
+const aiApps = [
+  {
+    label: 'Tiny Oracle',
+    href: 'https://oracle.sorelabs.com',
+    external: true,
+  },
+  {
+    label: 'Wanbe',
+    href: '/#ecosystem',
+    external: false,
+  },
+  {
+    label: 'Career Craft',
+    href: '/#ecosystem',
+    external: false,
+  },
+  {
+    label: 'Research Craft',
+    href: '/#ecosystem',
+    external: false,
+  },
+];
+
+const platformLinks = [
+  { label: 'Daftar Tools AI', href: '/#ecosystem' },
+  { label: 'Cara Kerja', href: '/#how-it-works' },
+  { label: 'Kenapa Sorelabs', href: '/#why-sorelabs' },
+  { label: 'Pertanyaan Umum (FAQ)', href: '/#faq' },
+];
+
+const socialLinks = [
+  { label: 'INSTAGRAM', href: 'https://instagram.com' },
+  { label: 'PINTEREST', href: 'https://pinterest.com' },
+  { label: 'X / TWITTER', href: 'https://x.com' },
+];
+---
+
+<footer class="relative mt-24 border-t border-obsidian-border bg-obsidian text-cream">
+  <!-- Subtle Top Ambient Glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FF9500]/40 to-transparent"
+  ></div>
+
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <!-- 1. Editorial Pre-Footer CTA Section -->
+    <div class="reveal flex flex-col items-start justify-between gap-8 border-b border-obsidian-border py-16 md:flex-row md:items-end md:py-20">
+      <div class="max-w-2xl">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-obsidian-border bg-obsidian-card px-3.5 py-1.5">
+          <span class="h-2 w-2 rounded-full bg-[#FF9500] animate-pulse"></span>
+          <span class="font-mono text-[11px] font-medium tracking-wider text-muted uppercase">
+            Zero Subscriptions · Pay Per Execution
+          </span>
+        </div>
+
+        <h2 class="text-4xl font-extrabold tracking-tight uppercase leading-[0.95] text-cream sm:text-5xl lg:text-6xl">
+          STOP PAYING FOR <br />
+          <span class="text-[#FF9500]">IDLE SOFTWARE.</span>
+        </h2>
+      </div>
+
+      <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <a
+          href="/#ecosystem"
+          class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#FF9500] px-7 py-4 text-xs font-extrabold tracking-[0.12em] text-[#0B0A09] uppercase transition-all duration-300 hover:bg-[#FFAA2B] hover:shadow-[0_0_28px_rgba(255,149,0,0.35)] active:scale-[0.98]"
+        >
+          <span class="link-roll">
+            <span data-text="LIHAT TOOLS">LIHAT TOOLS</span>
+          </span>
+          <svg
+            class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. Main Footer Grid -->
+    <div class="reveal grid grid-cols-1 gap-12 border-b border-obsidian-border py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <!-- Column 1: Brand & Positioning (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <a
+            href="/"
+            aria-label="Sorelabs Home"
+            class="group inline-flex items-center gap-[1px] text-xl font-extrabold tracking-tight text-cream select-none"
+          >
+            <span>S</span>
+            <span class="relative inline-flex items-center justify-center mx-[1px] text-[#FF9500] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-90">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+                <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                  <line x1="12" y1="2" x2="12" y2="4.5" />
+                  <line x1="12" y1="19.5" x2="12" y2="22" />
+                  <line x1="2" y1="12" x2="4.5" y2="12" />
+                  <line x1="19.5" y1="12" x2="22" y2="12" />
+                  <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+                  <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+                  <line x1="19.07" y1="4.93" x2="17.3" y2="6.7" />
+                  <line x1="6.7" y1="17.3" x2="4.93" y2="19.07" />
+                </g>
+              </svg>
+            </span>
+            <span>RELABS</span>
+          </a>
+
+          <p class="max-w-sm text-sm leading-relaxed text-muted">
+            Kumpulan micro-tools AI praktis buat beresin masalah spesifik dengan cepat. Tanpa langganan bulanan, cukup bayar sesuai pemakaian.
+          </p>
+        </div>
+
+        <!-- Operational Status Pill -->
+        <a
+          href="/#ecosystem"
+          class="inline-flex w-fit items-center gap-2.5 rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-2 transition-colors hover:border-[#FF9500]/50"
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="font-mono text-[11px] tracking-wider text-cream/90 uppercase">
+            ALL TOOLS OPERATIONAL
+          </span>
+        </a>
+      </div>
+
+      <!-- Column 2: Tools (3 cols) -->
+      <div class="lg:col-span-3 space-y-4">
+        <p class="font-mono text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+          / TOOLS
+        </p>
+        <ul class="space-y-3">
+          {
+            aiApps.map((app) => (
+              <li>
+                <a
+                  href={app.href}
+                  target={app.external ? '_blank' : undefined}
+                  rel={app.external ? 'noopener noreferrer' : undefined}
+                  class="link-roll text-sm font-medium text-cream/85 hover:text-[#FF9500] transition-colors"
+                >
+                  <span data-text={app.label}>{app.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Column 3: Navigation (2 cols) -->
+      <div class="lg:col-span-2 space-y-4">
+        <p class="font-mono text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+          / PLATFORM
+        </p>
+        <ul class="space-y-3">
+          {
+            platformLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="link-roll text-sm font-medium text-cream/85 hover:text-[#FF9500] transition-colors"
+                >
+                  <span data-text={link.label}>{link.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Column 4: Direct Contact & Base (2 cols) -->
+      <div class="lg:col-span-2 space-y-4">
+        <p class="font-mono text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+          / CONNECT
+        </p>
+        <div class="space-y-3 text-sm">
+          <a
+            href="mailto:hello@sorelabs.com"
+            class="hover-underline inline-block font-medium text-cream hover:text-[#FF9500] transition-colors"
+          >
+            hello@sorelabs.com
+          </a>
+          <p class="text-xs leading-relaxed text-muted">
+            Bali, Indonesia<br />
+            Global Cloud Infrastructure
+          </p>
+        </div>
+
+        <div class="pt-2 flex flex-col space-y-2">
+          {
+            socialLinks.map((soc) => (
+              <a
+                href={soc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-roll w-fit font-mono text-[11px] font-semibold tracking-[0.12em] text-muted hover:text-cream transition-colors"
+              >
+                <span data-text={soc.label}>{soc.label}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Bottom Bar: Copyright & Back To Top -->
+    <div class="flex flex-col items-center justify-between gap-4 py-8 text-xs text-muted sm:flex-row">
+      <div class="flex flex-wrap items-center gap-6">
+        <span class="font-mono tracking-wider uppercase">
+          © {currentYear} SORELABS. ALL RIGHTS RESERVED.
+        </span>
+        <a href="/#faq" class="hover:text-cream transition-colors">
+          Data Privacy &amp; Security
+        </a>
+        <a href="/#how-it-works" class="hover:text-cream transition-colors">
+          Pay-Per-Use Terms
+        </a>
+      </div>
+
+      <!-- Back to Top Button -->
+      <button
+        id="back-to-top-btn"
+        type="button"
+        aria-label="Back to top"
+        class="group inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.12em] text-cream uppercase transition-colors hover:text-[#FF9500] cursor-pointer"
+      >
+        <span class="link-roll">
+          <span data-text="BACK TO TOP">BACK TO TOP</span>
+        </span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-obsidian-border bg-obsidian-card transition-all duration-300 group-hover:border-[#FF9500] group-hover:bg-[#FF9500] group-hover:text-[#0B0A09]">
+          <svg
+            class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    function initFooter() {
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (!backToTopBtn) return;
+
+      backToTopBtn.onclick = function () {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        });
+      };
+    }
+
+    initFooter();
+    document.addEventListener('astro:page-load', initFooter);
+  })();
+</script>

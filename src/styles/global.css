@@ -1,28 +1,183 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #111111;
-  --color-foreground: #F5F5F5;
-  --color-accent: #FF8C00;
-  --color-accent-hover: #E67E00;
-  --color-muted: #888888;
-  --color-border: #333333;
-  
-  --font-sans: "Outfit", sans-serif;
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Sorelabs Brand Colors */
+  --color-obsidian: #0b0a09;        /* Warm deep charcoal background */
+  --color-obsidian-card: #12110f;   /* Surface card slightly elevated */
+  --color-obsidian-border: #22201d; /* Subtle warm hairline border */
+  --color-solar: #ff9500;           /* Signature Sorelabs Amber/Orange */
+  --color-solar-hover: #ffaa2b;     /* Interactive hover state */
+  --color-cream: #f4f2ee;           /* Warm off-white text */
+  --color-muted: #9a958e;           /* Warm gray subtext */
+
+  /* Studio Motion Easing (Licin & presisi ala Lapomps) */
+  --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Custom Keyframe Animations */
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+  --animate-fade-up: fade-up 0.9s var(--ease-studio) forwards;
+  --animate-pulse-glow: pulse-glow 6s ease-in-out infinite;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    background-color: var(--color-obsidian);
+    color: var(--color-cream);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-solar);
+    color: var(--color-obsidian);
+  }
+
+  /* Custom Minimalist Scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b2824;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-solar);
+  }
+}
+
+/* ==========================================================================
+   KEYFRAMES & STUDIO MOTION UTILITIES (PURE CSS)
+   ========================================================================== */
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.22;
+    transform: scale(1.05);
   }
 }
 
 @layer utilities {
-  .glass {
-    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  /* 1. Efek Rolling Text Ala Lapomps (Teks naik digantikan duplikatnya saat hover) */
+  .link-roll {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    line-height: 1.2;
   }
-  
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-white to-white/50;
+  .link-roll span {
+    display: block;
+    transition: transform 0.55s var(--ease-snappy);
+  }
+  .link-roll span::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .link-roll:hover span,
+  .group:hover .link-roll span {
+    transform: translate3d(0, -100%, 0);
+  }
+
+  /* 2. Garis Bawah Ekspansi Presisi */
+  .hover-underline {
+    position: relative;
+  }
+  .hover-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--color-solar);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-studio);
+  }
+  .hover-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* 3. Scroll Reveal Hook (Dikontrol ringan di Layout.astro) */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 0.85s var(--ease-studio), transform 0.85s var(--ease-studio);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* 4. Warm Ambient Radial Glow (Seperti latar belakang Sorelabs) */
+  .bg-sore-glow {
+    background: radial-gradient(
+      circle at 50% 25%,
+      rgba(255, 149, 0, 0.13) 0%,
+      rgba(255, 149, 0, 0.03) 40%,
+      transparent 70%
+    );
+  }
+
+  /* 5. Pause Marquee saat di-hover */
+  .pause-on-hover:hover .animate-marquee,
+  .pause-on-hover:hover .animate-marquee-reverse {
+    animation-play-state: paused;
   }
 }

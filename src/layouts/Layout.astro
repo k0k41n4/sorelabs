@@ -1,0 +1,103 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Sorelabs — Pay-Per-Use AI Automation Infrastructure',
+  description = 'Eksekusi alur kerja AI tanpa biaya langganan bulanan. Akses micro-apps AI khusus dan bayar hanya sesuai komputasi yang Anda gunakan.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+
+  <body class="relative min-h-screen flex flex-col bg-obsidian text-cream font-sans antialiased selection:bg-solar selection:text-obsidian">
+    <!-- Signature Sorelabs Ambient Glow (#FF9500) -->
+    <div
+      aria-hidden="true"
+      class="sore-glow pointer-events-none fixed inset-x-0 top-0 -z-10 h-[780px]"
+    ></div>
+
+    <!-- Subtle Dot Matrix Texture -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 -z-20 bg-[radial-gradient(#22201d_1px,transparent_1px)] [background-size:32px_32px] opacity-25"
+    ></div>
+
+    <Header />
+
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Vanilla JS IntersectionObserver untuk .reveal -->
+    <script>
+      function initStudioReveal() {
+        const revealElements = document.querySelectorAll<HTMLElement>('.reveal');
+        if (!revealElements.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          revealElements.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const target = entry.target as HTMLElement;
+                const delay = target.dataset.delay;
+                if (delay) {
+                  target.style.transitionDelay = `${delay}ms`;
+                }
+                target.classList.add('is-visible');
+                obs.unobserve(target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px',
+          }
+        );
+
+        revealElements.forEach((el) => {
+          if (!el.classList.contains('is-visible')) {
+            observer.observe(el);
+          }
+        });
+      }
+
+      initStudioReveal();
+      document.addEventListener('astro:page-load', initStudioReveal);
+    </script>
+  </body>
+</html>

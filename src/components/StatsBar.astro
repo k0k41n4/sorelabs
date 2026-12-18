@@ -1,0 +1,64 @@
+---
+// src/components/StatsBar.astro — 100% Pure Tailwind CSS
+const stats = [
+  {
+    value: 'RP 5.000',
+    label: 'Harga Akses Mulai Dari',
+    code: '/01',
+  },
+  {
+    value: '< 10 DETIK',
+    label: 'Waktu Proses AI Rata-rata',
+    code: '/02',
+  },
+  {
+    value: '24 / 7',
+    label: 'Otomasi Edge Tanpa Henti',
+    code: '/03',
+  },
+  {
+    value: '0 RIBET',
+    label: 'Tanpa Login & Tanpa Langganan',
+    code: '/04',
+  },
+];
+---
+
+<section aria-label="Kapabilitas Teknis Sorelabs" class="relative px-6 lg:px-10">
+  <div class="mx-auto max-w-7xl">
+    <div
+      class="reveal grid grid-cols-1 overflow-hidden rounded-2xl border border-obsidian-border bg-obsidian-card/70 backdrop-blur-sm sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-obsidian-border"
+    >
+      {
+        stats.map((stat, index) => (
+          <div
+            data-delay={index * 90}
+            class="reveal group relative flex flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#161411] lg:p-8"
+          >
+            {/* Subtle top hover accent */}
+            <div
+              aria-hidden="true"
+              class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#FF9500] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+            />
+
+            <div class="mb-5 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-medium tracking-widest text-muted">
+                {stat.code}
+              </span>
+              <span class="h-1.5 w-1.5 rounded-full bg-obsidian-border transition-colors duration-300 group-hover:bg-[#FF9500]" />
+            </div>
+
+            <div>
+              <div class="font-mono text-2xl font-bold tracking-tight text-cream transition-colors duration-300 group-hover:text-[#FF9500] sm:text-3xl">
+                {stat.value}
+              </div>
+              <p class="mt-2 text-xs font-medium tracking-wide text-muted sm:text-sm">
+                {stat.label}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

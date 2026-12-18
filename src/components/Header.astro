@@ -1,0 +1,306 @@
+---
+// src/components/Header.astro — 100% Pure Tailwind CSS
+const navLinks = [
+  { label: 'EKOSISTEM', href: '/#ecosystem', sectionId: 'ecosystem' },
+  { label: 'CARA KERJA', href: '/#how-it-works', sectionId: 'how-it-works' },
+  { label: 'KENAPA KAMI', href: '/#why-sorelabs', sectionId: 'why-sorelabs' },
+  { label: 'FAQ', href: '/#faq', sectionId: 'faq' },
+];
+---
+
+<header
+  id="site-header"
+  style="transform: translateY(0); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, border-color 0.35s ease;"
+  class="fixed inset-x-0 top-0 z-50 w-full border-b border-transparent will-change-transform"
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
+    <!-- Brand Logo: S☀RELABS -->
+    <a
+      href="/"
+      aria-label="Sorelabs Home"
+      class="group inline-flex items-center gap-[1px] text-xl font-extrabold tracking-tight text-cream select-none"
+    >
+      <span>S</span>
+      <span
+        class="relative mx-[1px] inline-flex items-center justify-center text-[#FF9500] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-90"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"></circle>
+          <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="19.07" y1="4.93" x2="17.3" y2="6.7"></line>
+            <line x1="6.7" y1="17.3" x2="4.93" y2="19.07"></line>
+          </g>
+        </svg>
+      </span>
+      <span>RELABS</span>
+    </a>
+
+    <!-- Desktop Navigation & Primary CTA -->
+    <div class="hidden items-center gap-10 md:flex">
+      <nav aria-label="Main Navigation" class="flex items-center gap-8">
+        {
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              data-nav-target={item.sectionId}
+              class="desktop-nav-link link-roll text-xs font-semibold tracking-[0.14em] text-muted transition-colors duration-300 hover:text-cream"
+            >
+              <span data-text={item.label}>{item.label}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- Primary CTA Button -->
+      <a
+        href="https://oracle.sorelabs.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF9500] px-5 py-2.5 text-xs font-extrabold tracking-[0.1em] text-[#0B0A09] uppercase transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFAA2B] hover:shadow-[0_8px_24px_rgba(255,149,0,0.35)] active:translate-y-0"
+      >
+        <span class="link-roll">
+          <span data-text="COBA TAROT AI">COBA TAROT AI</span>
+        </span>
+        <span
+          aria-hidden="true"
+          class="text-xs font-bold transition-transform duration-300 group-hover:translate-x-0.5"
+        >
+          →
+        </span>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Toggle Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu-drawer"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-card text-cream transition-colors hover:border-[#FF9500]/50 md:hidden cursor-pointer"
+    >
+      <svg
+        id="icon-menu-open"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="4" y1="8" x2="20" y2="8"></line>
+        <line x1="4" y1="16" x2="20" y2="16"></line>
+      </svg>
+      <svg
+        id="icon-menu-close"
+        class="hidden h-5 w-5 text-[#FF9500]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div
+    id="mobile-menu-drawer"
+    class="hidden border-b border-obsidian-border bg-[#0B0A09]/95 px-6 pt-4 pb-8 backdrop-blur-xl md:hidden"
+  >
+    <nav aria-label="Mobile Navigation" class="flex flex-col space-y-5">
+      {
+        navLinks.map((item, idx) => (
+          <a
+            href={item.href}
+            data-nav-target={item.sectionId}
+            class="mobile-nav-link flex items-center justify-between border-b border-obsidian-border/60 pb-3 text-sm font-bold tracking-[0.12em] text-cream transition-colors hover:text-[#FF9500]"
+          >
+            <span>{item.label}</span>
+            <span class="font-mono text-xs text-muted">/0{idx + 1}</span>
+          </a>
+        ))
+      }
+      <a
+        href="https://oracle.sorelabs.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-nav-link mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF9500] py-3.5 text-xs font-extrabold tracking-[0.12em] text-[#0B0A09] uppercase transition-colors hover:bg-[#FFAA2B]"
+      >
+        <span>COBA TAROT AI — RP 5.000</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Spacer tinggi 80px (h-20) karena header menggunakan position: fixed -->
+<div aria-hidden="true" class="h-20 w-full"></div>
+
+<script is:inline>
+  (function () {
+    let idleTimer = null;
+    let isHovering = false;
+    let isDrawerOpen = false;
+    const HIDE_AFTER_MS = 1400; // Sembunyi otomatis setelah 1.4 detik berhenti scroll
+
+    function setupInteractiveHeader() {
+      const header = document.getElementById('site-header');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const desktopLinks = document.querySelectorAll('.desktop-nav-link');
+
+      if (!header) return;
+
+      function getScrollTop() {
+        return window.scrollY || document.documentElement.scrollTop || 0;
+      }
+
+      function revealHeader() {
+        header.style.transform = 'translateY(0)';
+      }
+
+      function concealHeader() {
+        if (getScrollTop() <= 40 || isHovering || isDrawerOpen) return;
+        header.style.transform = 'translateY(-100%)';
+      }
+
+      function resetHideTimer() {
+        if (idleTimer) clearTimeout(idleTimer);
+        if (getScrollTop() > 40) {
+          idleTimer = setTimeout(concealHeader, HIDE_AFTER_MS);
+        }
+      }
+
+      function onScrollActivity() {
+        const currentY = getScrollTop();
+
+        // 1. Langsung tampilkan header begitu ada aktivitas scroll
+        revealHeader();
+
+        // 2. Ubah background menjadi kaca gelap setelah melewati 20px
+        if (currentY > 20) {
+          header.style.backgroundColor = 'rgba(11, 10, 9, 0.88)';
+          header.style.backdropFilter = 'blur(12px)';
+          header.style.webkitBackdropFilter = 'blur(12px)';
+          header.style.borderBottomColor = '#22201d';
+        } else {
+          header.style.backgroundColor = 'transparent';
+          header.style.backdropFilter = 'none';
+          header.style.webkitBackdropFilter = 'none';
+          header.style.borderBottomColor = 'transparent';
+        }
+
+        // 3. Reset timer sembunyi — akan sembunyi saat user berhenti scroll
+        resetHideTimer();
+      }
+
+      // Pasang listener ke window & document agar pasti tertangkap
+      window.removeEventListener('scroll', window.__soreScrollHandler);
+      window.__soreScrollHandler = onScrollActivity;
+      window.addEventListener('scroll', onScrollActivity, { passive: true });
+
+      // Tahan agar tidak sembunyi saat kursor diarahkan ke header
+      header.onmouseenter = function () {
+        isHovering = true;
+        if (idleTimer) clearTimeout(idleTimer);
+        revealHeader();
+      };
+
+      header.onmouseleave = function () {
+        isHovering = false;
+        resetHideTimer();
+      };
+
+      // Mobile Drawer Toggle
+      if (menuBtn && drawer && iconOpen && iconClose) {
+        function toggleDrawer(forceState) {
+          isDrawerOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+          if (isDrawerOpen) {
+            revealHeader();
+            if (idleTimer) clearTimeout(idleTimer);
+            drawer.classList.remove('hidden');
+            iconOpen.classList.add('hidden');
+            iconClose.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            resetHideTimer();
+          }
+        }
+
+        menuBtn.onclick = function () {
+          toggleDrawer();
+        };
+
+        mobileLinks.forEach(function (link) {
+          link.onclick = function () {
+            toggleDrawer(false);
+          };
+        });
+      }
+
+      // Scrollspy Highlight Section Aktif
+      const sectionIds = ['ecosystem', 'how-it-works', 'why-sorelabs', 'faq'];
+      const sections = sectionIds
+        .map(function (id) {
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      if (sections.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const activeId = entry.target.id;
+                desktopLinks.forEach(function (link) {
+                  if (link.getAttribute('data-nav-target') === activeId) {
+                    link.classList.add('text-[#FF9500]');
+                    link.classList.remove('text-muted');
+                  } else {
+                    link.classList.remove('text-[#FF9500]');
+                    link.classList.add('text-muted');
+                  }
+                });
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -55% 0px', threshold: 0 }
+        );
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      // Inisialisasi status awal
+      onScrollActivity();
+    }
+
+    setupInteractiveHeader();
+    document.addEventListener('astro:page-load', setupInteractiveHeader);
+  })();
+</script>

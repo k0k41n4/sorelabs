@@ -1,0 +1,146 @@
+---
+// src/components/FaqSection.astro — 100% Pure Tailwind CSS
+const faqs = [
+  {
+    question: 'Apakah saya harus daftar akun untuk memakai alat di Sorelabs?',
+    answer:
+      'Tidak perlu. Semua layanan kami dirancang langsung pakai—cukup masukkan kebutuhan Anda, selesaikan pembayaran QRIS, dan hasil langsung muncul.',
+  },
+  {
+    question: 'Kenapa harganya bisa mulai dari Rp 5.000?',
+    answer:
+      'Karena seluruh alur kerja kami diotomatisasi penuh menggunakan arsitektur AI modern tanpa biaya operasional manual, sehingga kami bisa memberikan harga paling terjangkau.',
+  },
+  {
+    question: 'Apakah data dan pertanyaan saya aman?',
+    answer:
+      'Input Anda hanya diproses secara real-time oleh sistem AI untuk menghasilkan jawaban pada sesi tersebut dan tidak diperjualbelikan ke pihak ketiga.',
+  },
+];
+---
+
+<section
+  id="faq"
+  class="relative scroll-mt-24 border-t border-obsidian-border/70 px-6 py-24 lg:px-10 lg:py-32"
+>
+  <div class="mx-auto max-w-4xl">
+    <!-- Section Header -->
+    <div class="reveal text-center">
+      <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#FF9500] uppercase">
+        <span>/ CLARITY &amp; TRUST</span>
+      </div>
+      <h2 class="text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl">
+        PERTANYAAN UMUM
+      </h2>
+    </div>
+
+    <!-- Accordion List -->
+    <div class="mt-14 space-y-4">
+      {
+        faqs.map((item, index) => (
+          <div
+            data-delay={index * 100}
+            class="faq-item reveal rounded-2xl border border-obsidian-border bg-obsidian-card transition-colors duration-300 hover:border-obsidian-border/90"
+            data-open={index === 0 ? 'true' : 'false'}
+          >
+            <button
+              type="button"
+              aria-expanded={index === 0 ? 'true' : 'false'}
+              class="faq-trigger flex w-full items-center justify-between gap-6 px-6 py-6 text-left sm:px-8 cursor-pointer"
+            >
+              <span class="text-base font-bold leading-snug text-cream transition-colors duration-300 sm:text-lg">
+                {item.question}
+              </span>
+
+              <span
+                aria-hidden="true"
+                class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-obsidian-border bg-obsidian text-cream transition-all duration-300"
+              >
+                <svg
+                  class="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
+            </button>
+
+            {/* Smooth CSS Grid Height Transition */}
+            <div
+              class:list={[
+                'faq-panel grid transition-[grid-template-rows] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                index === 0 ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+              ]}
+            >
+              <div class="overflow-hidden">
+                <p class="border-t border-obsidian-border/60 px-6 pb-6 pt-4 text-sm leading-relaxed text-muted sm:px-8 sm:text-[15px]">
+                  {item.answer}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  function initFaqAccordion() {
+    const items = document.querySelectorAll<HTMLElement>('.faq-item');
+    if (!items.length) return;
+
+    const setItemState = (item: HTMLElement, open: boolean) => {
+      const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      const panel = item.querySelector<HTMLElement>('.faq-panel');
+      const iconBox = item.querySelector<HTMLElement>('.faq-icon');
+      const svg = iconBox?.querySelector('svg');
+
+      item.dataset.open = open ? 'true' : 'false';
+      trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+      if (open) {
+        item.classList.add('border-[#FF9500]/50');
+        panel?.classList.remove('grid-rows-[0fr]');
+        panel?.classList.add('grid-rows-[1fr]');
+        iconBox?.classList.add('border-[#FF9500]', 'bg-[#FF9500]', 'text-[#0B0A09]');
+        iconBox?.classList.remove('border-obsidian-border', 'bg-obsidian', 'text-cream');
+        svg?.classList.add('rotate-45');
+      } else {
+        item.classList.remove('border-[#FF9500]/50');
+        panel?.classList.remove('grid-rows-[1fr]');
+        panel?.classList.add('grid-rows-[0fr]');
+        iconBox?.classList.remove('border-[#FF9500]', 'bg-[#FF9500]', 'text-[#0B0A09]');
+        iconBox?.classList.add('border-obsidian-border', 'bg-obsidian', 'text-cream');
+        svg?.classList.remove('rotate-45');
+      }
+    };
+
+    // Sync initial visual state untuk item pertama yang terbuka
+    items.forEach((item) => {
+      setItemState(item, item.dataset.open === 'true');
+
+      const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!trigger) return;
+
+      trigger.onclick = () => {
+        const isCurrentlyOpen = item.dataset.open === 'true';
+
+        // Tutup item lain agar rapi
+        items.forEach((other) => {
+          if (other !== item) setItemState(other, false);
+        });
+
+        setItemState(item, !isCurrentlyOpen);
+      };
+    });
+  }
+
+  initFaqAccordion();
+  document.addEventListener('astro:page-load', initFaqAccordion);
+</script>
