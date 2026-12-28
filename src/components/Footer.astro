@@ -1,5 +1,5 @@
 ---
-// src/components/Footer.astro — 100% Pure Tailwind CSS & Zero Deadlinks
+// src/components/Footer.astro — 100% Pure Tailwind CSS, Bilingual ID/EN & Zero Deadlinks
 const currentYear = new Date().getFullYear();
 
 const aiApps = [
@@ -10,8 +10,8 @@ const aiApps = [
   },
   {
     label: 'Wanbe',
-    href: '/#ecosystem',
-    external: false,
+    href: 'https://wanbe.sorelabs.com',
+    external: true,
   },
   {
     label: 'Career Craft',
@@ -26,10 +26,10 @@ const aiApps = [
 ];
 
 const platformLinks = [
-  { label: 'Daftar Tools AI', href: '/#ecosystem' },
-  { label: 'Cara Kerja', href: '/#how-it-works' },
-  { label: 'Kenapa Sorelabs', href: '/#why-sorelabs' },
-  { label: 'Pertanyaan Umum (FAQ)', href: '/#faq' },
+  { id: 'Daftar Tools AI', en: 'AI Tools Directory', href: '/#ecosystem' },
+  { id: 'Cara Kerja', en: 'How It Works', href: '/#how-it-works' },
+  { id: 'Kenapa Sorelabs', en: 'Why Sorelabs', href: '/#why-sorelabs' },
+  { id: 'Pertanyaan Umum (FAQ)', en: 'FAQ', href: '/#faq' },
 ];
 
 const socialLinks = [
@@ -69,7 +69,14 @@ const socialLinks = [
           class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#FF9500] px-7 py-4 text-xs font-extrabold tracking-[0.12em] text-[#0B0A09] uppercase transition-all duration-300 hover:bg-[#FFAA2B] hover:shadow-[0_0_28px_rgba(255,149,0,0.35)] active:scale-[0.98]"
         >
           <span class="link-roll">
-            <span data-text="LIHAT TOOLS">LIHAT TOOLS</span>
+            <span
+              class="footer-i18n-roll"
+              data-id="LIHAT TOOLS"
+              data-en="EXPLORE TOOLS"
+              data-text="LIHAT TOOLS"
+            >
+              LIHAT TOOLS
+            </span>
           </span>
           <svg
             class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
@@ -123,7 +130,11 @@ const socialLinks = [
             <span>RELABS</span>
           </a>
 
-          <p class="max-w-sm text-sm leading-relaxed text-muted">
+          <p
+            class="footer-i18n-text max-w-sm text-sm leading-relaxed text-muted"
+            data-id="Kumpulan micro-tools AI praktis buat beresin masalah spesifik dengan cepat. Tanpa langganan bulanan, cukup bayar sesuai pemakaian."
+            data-en="A suite of practical AI micro-tools built to solve specific problems fast. No monthly subscriptions—pay strictly per use."
+          >
             Kumpulan micro-tools AI praktis buat beresin masalah spesifik dengan cepat. Tanpa langganan bulanan, cukup bayar sesuai pemakaian.
           </p>
         </div>
@@ -179,7 +190,14 @@ const socialLinks = [
                   href={link.href}
                   class="link-roll text-sm font-medium text-cream/85 hover:text-[#FF9500] transition-colors"
                 >
-                  <span data-text={link.label}>{link.label}</span>
+                  <span
+                    class="footer-i18n-roll"
+                    data-id={link.id}
+                    data-en={link.en}
+                    data-text={link.id}
+                  >
+                    {link.id}
+                  </span>
                 </a>
               </li>
             ))
@@ -267,17 +285,43 @@ const socialLinks = [
 
 <script is:inline>
   (function () {
+    function updateFooterLang(lang) {
+      document.querySelectorAll('.footer-i18n-roll').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) {
+          el.textContent = val;
+          el.setAttribute('data-text', val);
+        }
+      });
+
+      document.querySelectorAll('.footer-i18n-text').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) el.textContent = val;
+      });
+    }
+
     function initFooter() {
       const backToTopBtn = document.getElementById('back-to-top-btn');
-      if (!backToTopBtn) return;
+      if (backToTopBtn) {
+        backToTopBtn.onclick = function () {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+          });
+        };
+      }
 
-      backToTopBtn.onclick = function () {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth',
-        });
-      };
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateFooterLang(currentLang);
     }
+
+    window.removeEventListener('sore:lang', window.__soreFooterLangHandler);
+    window.__soreFooterLangHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateFooterLang(e.detail.lang);
+      }
+    };
+    window.addEventListener('sore:lang', window.__soreFooterLangHandler);
 
     initFooter();
     document.addEventListener('astro:page-load', initFooter);
