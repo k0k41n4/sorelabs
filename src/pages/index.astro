@@ -1,5 +1,5 @@
 ---
-// src/pages/index.astro — Sorelabs AI Automation Company
+// src/pages/index.astro — Sorelabs AI Automation Company (Bilingual ID/EN)
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import StatsBar from '../components/StatsBar.astro';
@@ -12,7 +12,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 
 <Layout
   title="Sorelabs — Pay-Per-Use AI Automation Company"
-  description="Micro-tools kecerdasan buatan yang cepat, spesifik, dan langsung pakai. Tanpa langganan mahal, tanpa ribet bikin akun—cukup bayar mulai Rp 5.000 via QRIS."
+  description="Micro-tools kecerdasan buatan yang cepat, spesifik, dan langsung pakai. Tanpa langganan mahal, tanpa ribet bikin akun—cukup bayar mulai Rp 10.000 via QRIS atau $1.00 USD via PayPal."
 >
   <Hero />
   <StatsBar />
@@ -22,3 +22,41 @@ import CtaBanner from '../components/CtaBanner.astro';
   <FaqSection />
   <CtaBanner />
 </Layout>
+
+<script is:inline>
+  (function () {
+    const META = {
+      id: {
+        title: 'Sorelabs — Pay-Per-Use AI Automation Company',
+        desc: 'Micro-tools kecerdasan buatan yang cepat, spesifik, dan langsung pakai. Tanpa langganan mahal, tanpa ribet bikin akun—cukup bayar mulai Rp 10.000 via QRIS.',
+      },
+      en: {
+        title: 'Sorelabs — Pay-Per-Use AI Automation Infrastructure',
+        desc: 'Fast, focused, ready-to-use AI micro-tools. No expensive subscriptions, no account signups—just pay $1.00 USD per use via PayPal.',
+      },
+    };
+
+    function updateMeta(lang) {
+      const m = lang === 'en' ? META.en : META.id;
+      document.title = m.title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', m.desc);
+    }
+
+    function initMeta() {
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateMeta(currentLang);
+    }
+
+    window.removeEventListener('sore:lang', window.__soreIndexMetaHandler);
+    window.__soreIndexMetaHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateMeta(e.detail.lang);
+      }
+    };
+    window.addEventListener('sore:lang', window.__soreIndexMetaHandler);
+
+    initMeta();
+    document.addEventListener('astro:page-load', initMeta);
+  })();
+</script>
