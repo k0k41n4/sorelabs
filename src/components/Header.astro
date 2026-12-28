@@ -1,10 +1,10 @@
 ---
-// src/components/Header.astro — 100% Pure Tailwind CSS
+// src/components/Header.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
 const navLinks = [
-  { label: 'EKOSISTEM', href: '/#ecosystem', sectionId: 'ecosystem' },
-  { label: 'CARA KERJA', href: '/#how-it-works', sectionId: 'how-it-works' },
-  { label: 'KENAPA KAMI', href: '/#why-sorelabs', sectionId: 'why-sorelabs' },
-  { label: 'FAQ', href: '/#faq', sectionId: 'faq' },
+  { id: 'EKOSISTEM', en: 'ECOSYSTEM', href: '/#ecosystem', sectionId: 'ecosystem' },
+  { id: 'CARA KERJA', en: 'HOW IT WORKS', href: '/#how-it-works', sectionId: 'how-it-works' },
+  { id: 'KENAPA KAMI', en: 'WHY US', href: '/#why-sorelabs', sectionId: 'why-sorelabs' },
+  { id: 'FAQ', en: 'FAQ', href: '/#faq', sectionId: 'faq' },
 ];
 ---
 
@@ -49,8 +49,8 @@ const navLinks = [
     </a>
 
     <!-- Desktop Navigation & Primary CTA -->
-    <div class="hidden items-center gap-10 md:flex">
-      <nav aria-label="Main Navigation" class="flex items-center gap-8">
+    <div class="hidden items-center gap-7 md:flex">
+      <nav aria-label="Main Navigation" class="flex items-center gap-7">
         {
           navLinks.map((item) => (
             <a
@@ -58,11 +58,36 @@ const navLinks = [
               data-nav-target={item.sectionId}
               class="desktop-nav-link link-roll text-xs font-semibold tracking-[0.14em] text-muted transition-colors duration-300 hover:text-cream"
             >
-              <span data-text={item.label}>{item.label}</span>
+              <span
+                class="header-i18n-roll"
+                data-id={item.id}
+                data-en={item.en}
+                data-text={item.id}
+              >
+                {item.id}
+              </span>
             </a>
           ))
         }
       </nav>
+
+      <!-- Language Toggle (Desktop) -->
+      <div class="flex items-center rounded-full border border-obsidian-border bg-obsidian-card p-0.5 text-[10px] font-bold tracking-wider">
+        <button
+          type="button"
+          data-lang-btn="id"
+          class="sore-lang-btn cursor-pointer rounded-full px-2.5 py-1 text-muted transition-colors hover:text-cream"
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          data-lang-btn="en"
+          class="sore-lang-btn cursor-pointer rounded-full px-2.5 py-1 text-muted transition-colors hover:text-cream"
+        >
+          EN
+        </button>
+      </div>
 
       <!-- Primary CTA Button -->
       <a
@@ -72,7 +97,14 @@ const navLinks = [
         class="group relative inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF9500] px-5 py-2.5 text-xs font-extrabold tracking-[0.1em] text-[#0B0A09] uppercase transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#FFAA2B] hover:shadow-[0_8px_24px_rgba(255,149,0,0.35)] active:translate-y-0"
       >
         <span class="link-roll">
-          <span data-text="COBA TAROT AI">COBA TAROT AI</span>
+          <span
+            class="header-i18n-roll"
+            data-id="COBA TAROT AI"
+            data-en="TRY TAROT AI"
+            data-text="COBA TAROT AI"
+          >
+            COBA TAROT AI
+          </span>
         </span>
         <span
           aria-hidden="true"
@@ -83,40 +115,59 @@ const navLinks = [
       </a>
     </div>
 
-    <!-- Mobile Menu Toggle Button -->
-    <button
-      id="mobile-menu-btn"
-      type="button"
-      aria-label="Toggle Menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu-drawer"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-card text-cream transition-colors hover:border-[#FF9500]/50 md:hidden cursor-pointer"
-    >
-      <svg
-        id="icon-menu-open"
-        class="h-5 w-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
+    <!-- Mobile Right Controls: Lang Toggle + Menu Button -->
+    <div class="flex items-center gap-2.5 md:hidden">
+      <div class="flex items-center rounded-full border border-obsidian-border bg-obsidian-card p-0.5 text-[10px] font-bold">
+        <button
+          type="button"
+          data-lang-btn="id"
+          class="sore-lang-btn cursor-pointer rounded-full px-2 py-1 text-muted transition-colors"
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          data-lang-btn="en"
+          class="sore-lang-btn cursor-pointer rounded-full px-2 py-1 text-muted transition-colors"
+        >
+          EN
+        </button>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-card text-cream transition-colors hover:border-[#FF9500]/50 cursor-pointer"
       >
-        <line x1="4" y1="8" x2="20" y2="8"></line>
-        <line x1="4" y1="16" x2="20" y2="16"></line>
-      </svg>
-      <svg
-        id="icon-menu-close"
-        class="hidden h-5 w-5 text-[#FF9500]"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
+        <svg
+          id="icon-menu-open"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="4" y1="8" x2="20" y2="8"></line>
+          <line x1="4" y1="16" x2="20" y2="16"></line>
+        </svg>
+        <svg
+          id="icon-menu-close"
+          class="hidden h-5 w-5 text-[#FF9500]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Mobile Dropdown Drawer -->
@@ -132,7 +183,7 @@ const navLinks = [
             data-nav-target={item.sectionId}
             class="mobile-nav-link flex items-center justify-between border-b border-obsidian-border/60 pb-3 text-sm font-bold tracking-[0.12em] text-cream transition-colors hover:text-[#FF9500]"
           >
-            <span>{item.label}</span>
+            <span class="header-i18n-text" data-id={item.id} data-en={item.en}>{item.id}</span>
             <span class="font-mono text-xs text-muted">/0{idx + 1}</span>
           </a>
         ))
@@ -143,7 +194,13 @@ const navLinks = [
         rel="noopener noreferrer"
         class="mobile-nav-link mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF9500] py-3.5 text-xs font-extrabold tracking-[0.12em] text-[#0B0A09] uppercase transition-colors hover:bg-[#FFAA2B]"
       >
-        <span>COBA TAROT AI — RP 5.000</span>
+        <span
+          class="header-i18n-text"
+          data-id="COBA TAROT AI — RP 10.000"
+          data-en="TRY TAROT AI — $1.00 USD"
+        >
+          COBA TAROT AI — RP 10.000
+        </span>
         <span aria-hidden="true">→</span>
       </a>
     </nav>
@@ -158,7 +215,33 @@ const navLinks = [
     let idleTimer = null;
     let isHovering = false;
     let isDrawerOpen = false;
-    const HIDE_AFTER_MS = 1400; // Sembunyi otomatis setelah 1.4 detik berhenti scroll
+    const HIDE_AFTER_MS = 1400;
+
+    function updateHeaderLang(lang) {
+      document.querySelectorAll('.header-i18n-roll').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) {
+          el.textContent = val;
+          el.setAttribute('data-text', val);
+        }
+      });
+
+      document.querySelectorAll('.header-i18n-text').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) el.textContent = val;
+      });
+
+      document.querySelectorAll('.sore-lang-btn').forEach(function (btn) {
+        const isAct = btn.getAttribute('data-lang-btn') === lang;
+        if (isAct) {
+          btn.classList.add('bg-[#FF9500]', 'text-[#0B0A09]');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-[#FF9500]', 'text-[#0B0A09]');
+          btn.classList.add('text-muted');
+        }
+      });
+    }
 
     function setupInteractiveHeader() {
       const header = document.getElementById('site-header');
@@ -170,6 +253,21 @@ const navLinks = [
       const desktopLinks = document.querySelectorAll('.desktop-nav-link');
 
       if (!header) return;
+
+      // Bind tombol toggle bahasa ID | EN
+      document.querySelectorAll('.sore-lang-btn').forEach(function (btn) {
+        btn.onclick = function () {
+          const next = btn.getAttribute('data-lang-btn');
+          if (typeof window.setSoreLang === 'function') {
+            window.setSoreLang(next);
+          } else {
+            updateHeaderLang(next);
+          }
+        };
+      });
+
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateHeaderLang(currentLang);
 
       function getScrollTop() {
         return window.scrollY || document.documentElement.scrollTop || 0;
@@ -193,11 +291,8 @@ const navLinks = [
 
       function onScrollActivity() {
         const currentY = getScrollTop();
-
-        // 1. Langsung tampilkan header begitu ada aktivitas scroll
         revealHeader();
 
-        // 2. Ubah background menjadi kaca gelap setelah melewati 20px
         if (currentY > 20) {
           header.style.backgroundColor = 'rgba(11, 10, 9, 0.88)';
           header.style.backdropFilter = 'blur(12px)';
@@ -210,16 +305,13 @@ const navLinks = [
           header.style.borderBottomColor = 'transparent';
         }
 
-        // 3. Reset timer sembunyi — akan sembunyi saat user berhenti scroll
         resetHideTimer();
       }
 
-      // Pasang listener ke window & document agar pasti tertangkap
       window.removeEventListener('scroll', window.__soreScrollHandler);
       window.__soreScrollHandler = onScrollActivity;
       window.addEventListener('scroll', onScrollActivity, { passive: true });
 
-      // Tahan agar tidak sembunyi saat kursor diarahkan ke header
       header.onmouseenter = function () {
         isHovering = true;
         if (idleTimer) clearTimeout(idleTimer);
@@ -231,7 +323,6 @@ const navLinks = [
         resetHideTimer();
       };
 
-      // Mobile Drawer Toggle
       if (menuBtn && drawer && iconOpen && iconClose) {
         function toggleDrawer(forceState) {
           isDrawerOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
@@ -262,7 +353,6 @@ const navLinks = [
         });
       }
 
-      // Scrollspy Highlight Section Aktif
       const sectionIds = ['ecosystem', 'how-it-works', 'why-sorelabs', 'faq'];
       const sections = sectionIds
         .map(function (id) {
@@ -296,9 +386,16 @@ const navLinks = [
         });
       }
 
-      // Inisialisasi status awal
       onScrollActivity();
     }
+
+    window.removeEventListener('sore:lang', window.__soreHeaderLangHandler);
+    window.__soreHeaderLangHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateHeaderLang(e.detail.lang);
+      }
+    };
+    window.addEventListener('sore:lang', window.__soreHeaderLangHandler);
 
     setupInteractiveHeader();
     document.addEventListener('astro:page-load', setupInteractiveHeader);
