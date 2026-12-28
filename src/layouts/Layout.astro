@@ -16,7 +16,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="id" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,8 +58,56 @@ const {
 
     <Footer />
 
-    <!-- Vanilla JS IntersectionObserver untuk .reveal -->
+    <!-- Global i18n + Subdomain Link Retention + Reveal Observer -->
     <script>
+      const REGION_API = 'https://api-wanbe.sorelabs.com/api/region';
+
+      function getForcedLang(): 'id' | 'en' | null {
+        const param = new URLSearchParams(window.location.search).get('lang');
+        if (param === 'en' || param === 'id') return param;
+        return null;
+      }
+
+      function applyGlobalLang(lang: 'id' | 'en') {
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.lang = lang;
+        localStorage.setItem('sore_lang', lang);
+
+        // Otomatis tempel ?lang=... ke semua link subdomain sorelabs.com
+        document.querySelectorAll<HTMLAnchorElement>('a[href*="sorelabs.com"]').forEach((a) => {
+          try {
+            const url = new URL(a.href);
+            if (url.hostname !== window.location.hostname) {
+              url.searchParams.set('lang', lang);
+              a.href = url.toString();
+            }
+          } catch (_) {}
+        });
+
+        window.dispatchEvent(new CustomEvent('sore:lang', { detail: { lang } }));
+      }
+
+      async function initSoreLang() {
+        const forced = getForcedLang();
+        if (forced) {
+          applyGlobalLang(forced);
+          return;
+        }
+
+        const saved = localStorage.getItem('sore_lang');
+        if (saved === 'en' || saved === 'id') {
+          applyGlobalLang(saved);
+        }
+
+        try {
+          const res = await fetch(REGION_API);
+          if (res.ok) {
+            const data = await res.json();
+            applyGlobalLang(data.lang === 'en' ? 'en' : 'id');
+          }
+        } catch (_) {}
+      }
+
       function initStudioReveal() {
         const revealElements = document.querySelectorAll<HTMLElement>('.reveal');
         if (!revealElements.length) return;
@@ -96,8 +144,21 @@ const {
         });
       }
 
+      // Expose helper buat tombol toggle ID | EN di Header
+      (window as any).setSoreLang = (lang: 'id' | 'en') => {
+        const params = new URLSearchParams(window.location.search);
+        params.set('lang', lang);
+        const newUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+        window.history.replaceState({}, '', newUrl);
+        applyGlobalLang(lang);
+      };
+
       initStudioReveal();
-      document.addEventListener('astro:page-load', initStudioReveal);
+      initSoreLang();
+      document.addEventListener('astro:page-load', () => {
+        initStudioReveal();
+        initSoreLang();
+      });
     </script>
   </body>
 </html>
