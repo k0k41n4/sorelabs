@@ -1,20 +1,23 @@
 ---
-// src/components/FaqSection.astro — 100% Pure Tailwind CSS
+// src/components/FaqSection.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
 const faqs = [
   {
-    question: 'Apakah saya harus daftar akun untuk memakai alat di Sorelabs?',
-    answer:
-      'Tidak perlu. Semua layanan kami dirancang langsung pakai—cukup masukkan kebutuhan Anda, selesaikan pembayaran QRIS, dan hasil langsung muncul.',
+    qId: 'Apakah saya harus daftar akun untuk memakai alat di Sorelabs?',
+    qEn: 'Do I need to create an account to use Sorelabs tools?',
+    aId: 'Tidak perlu. Semua layanan kami dirancang langsung pakai—cukup masukkan kebutuhan Anda, selesaikan pembayaran QRIS, dan hasil langsung muncul.',
+    aEn: 'No signup needed. Every micro-tool works instantly—just enter your prompt, complete checkout via PayPal or QRIS, and get your output right away.',
   },
   {
-    question: 'Kenapa harganya bisa mulai dari Rp 5.000?',
-    answer:
-      'Karena seluruh alur kerja kami diotomatisasi penuh menggunakan arsitektur AI modern tanpa biaya operasional manual, sehingga kami bisa memberikan harga paling terjangkau.',
+    qId: 'Kenapa harganya bisa mulai dari Rp 10.000?',
+    qEn: 'Why is it only $1.00 USD per use?',
+    aId: 'Karena seluruh alur kerja kami diotomatisasi penuh menggunakan arsitektur AI modern tanpa biaya operasional manual, sehingga kami bisa memberikan harga paling terjangkau.',
+    aEn: 'Our entire workflow is fully automated on modern serverless AI infrastructure with zero manual overhead, allowing us to keep pricing ultra-affordable.',
   },
   {
-    question: 'Apakah data dan pertanyaan saya aman?',
-    answer:
-      'Input Anda hanya diproses secara real-time oleh sistem AI untuk menghasilkan jawaban pada sesi tersebut dan tidak diperjualbelikan ke pihak ketiga.',
+    qId: 'Apakah data dan pertanyaan saya aman?',
+    qEn: 'Is my data and input kept private?',
+    aId: 'Input Anda hanya diproses secara real-time oleh sistem AI untuk menghasilkan jawaban pada sesi tersebut dan tidak diperjualbelikan ke pihak ketiga.',
+    aEn: 'Your inputs are processed strictly in real time to generate results for your session and are never sold to third parties.',
   },
 ];
 ---
@@ -29,7 +32,11 @@ const faqs = [
       <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#FF9500] uppercase">
         <span>/ CLARITY &amp; TRUST</span>
       </div>
-      <h2 class="text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl">
+      <h2
+        class="faq-i18n-text text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl"
+        data-id="PERTANYAAN UMUM"
+        data-en="FREQUENTLY ASKED QUESTIONS"
+      >
         PERTANYAAN UMUM
       </h2>
     </div>
@@ -48,8 +55,12 @@ const faqs = [
               aria-expanded={index === 0 ? 'true' : 'false'}
               class="faq-trigger flex w-full items-center justify-between gap-6 px-6 py-6 text-left sm:px-8 cursor-pointer"
             >
-              <span class="text-base font-bold leading-snug text-cream transition-colors duration-300 sm:text-lg">
-                {item.question}
+              <span
+                class="faq-i18n-text text-base font-bold leading-snug text-cream transition-colors duration-300 sm:text-lg"
+                data-id={item.qId}
+                data-en={item.qEn}
+              >
+                {item.qId}
               </span>
 
               <span
@@ -78,8 +89,12 @@ const faqs = [
               ]}
             >
               <div class="overflow-hidden">
-                <p class="border-t border-obsidian-border/60 px-6 pb-6 pt-4 text-sm leading-relaxed text-muted sm:px-8 sm:text-[15px]">
-                  {item.answer}
+                <p
+                  class="faq-i18n-text border-t border-obsidian-border/60 px-6 pb-6 pt-4 text-sm leading-relaxed text-muted sm:px-8 sm:text-[15px]"
+                  data-id={item.aId}
+                  data-en={item.aEn}
+                >
+                  {item.aId}
                 </p>
               </div>
             </div>
@@ -90,57 +105,83 @@ const faqs = [
   </div>
 </section>
 
-<script>
-  function initFaqAccordion() {
-    const items = document.querySelectorAll<HTMLElement>('.faq-item');
-    if (!items.length) return;
+<script is:inline>
+  (function () {
+    function updateFaqLang(lang) {
+      document.querySelectorAll('.faq-i18n-text').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) el.textContent = val;
+      });
+    }
 
-    const setItemState = (item: HTMLElement, open: boolean) => {
-      const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
-      const panel = item.querySelector<HTMLElement>('.faq-panel');
-      const iconBox = item.querySelector<HTMLElement>('.faq-icon');
-      const svg = iconBox?.querySelector('svg');
+    function initFaqAccordion() {
+      const items = document.querySelectorAll('.faq-item');
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateFaqLang(currentLang);
 
-      item.dataset.open = open ? 'true' : 'false';
-      trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!items.length) return;
 
-      if (open) {
-        item.classList.add('border-[#FF9500]/50');
-        panel?.classList.remove('grid-rows-[0fr]');
-        panel?.classList.add('grid-rows-[1fr]');
-        iconBox?.classList.add('border-[#FF9500]', 'bg-[#FF9500]', 'text-[#0B0A09]');
-        iconBox?.classList.remove('border-obsidian-border', 'bg-obsidian', 'text-cream');
-        svg?.classList.add('rotate-45');
-      } else {
-        item.classList.remove('border-[#FF9500]/50');
-        panel?.classList.remove('grid-rows-[1fr]');
-        panel?.classList.add('grid-rows-[0fr]');
-        iconBox?.classList.remove('border-[#FF9500]', 'bg-[#FF9500]', 'text-[#0B0A09]');
-        iconBox?.classList.add('border-obsidian-border', 'bg-obsidian', 'text-cream');
-        svg?.classList.remove('rotate-45');
+      const setItemState = function (item, open) {
+        const trigger = item.querySelector('.faq-trigger');
+        const panel = item.querySelector('.faq-panel');
+        const iconBox = item.querySelector('.faq-icon');
+        const svg = iconBox ? iconBox.querySelector('svg') : null;
+
+        item.dataset.open = open ? 'true' : 'false';
+        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (open) {
+          item.classList.add('border-[#FF9500]/50');
+          if (panel) {
+            panel.classList.remove('grid-rows-[0fr]');
+            panel.classList.add('grid-rows-[1fr]');
+          }
+          if (iconBox) {
+            iconBox.classList.add('border-[#FF9500]', 'bg-[#FF9500]', 'text-[#0B0A09]');
+            iconBox.classList.remove('border-obsidian-border', 'bg-obsidian', 'text-cream');
+          }
+          if (svg) svg.classList.add('rotate-45');
+        } else {
+          item.classList.remove('border-[#FF9500]/50');
+          if (panel) {
+            panel.classList.remove('grid-rows-[1fr]');
+            panel.classList.add('grid-rows-[0fr]');
+          }
+          if (iconBox) {
+            iconBox.classList.remove('border-[#FF9500]', 'bg-[#FF9500]', 'text-[#0B0A09]');
+            iconBox.classList.add('border-obsidian-border', 'bg-obsidian', 'text-cream');
+          }
+          if (svg) svg.classList.remove('rotate-45');
+        }
+      };
+
+      items.forEach(function (item) {
+        setItemState(item, item.dataset.open === 'true');
+
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.onclick = function () {
+          const isCurrentlyOpen = item.dataset.open === 'true';
+
+          items.forEach(function (other) {
+            if (other !== item) setItemState(other, false);
+          });
+
+          setItemState(item, !isCurrentlyOpen);
+        };
+      });
+    }
+
+    window.removeEventListener('sore:lang', window.__soreFaqLangHandler);
+    window.__soreFaqLangHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateFaqLang(e.detail.lang);
       }
     };
+    window.addEventListener('sore:lang', window.__soreFaqLangHandler);
 
-    // Sync initial visual state untuk item pertama yang terbuka
-    items.forEach((item) => {
-      setItemState(item, item.dataset.open === 'true');
-
-      const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
-      if (!trigger) return;
-
-      trigger.onclick = () => {
-        const isCurrentlyOpen = item.dataset.open === 'true';
-
-        // Tutup item lain agar rapi
-        items.forEach((other) => {
-          if (other !== item) setItemState(other, false);
-        });
-
-        setItemState(item, !isCurrentlyOpen);
-      };
-    });
-  }
-
-  initFaqAccordion();
-  document.addEventListener('astro:page-load', initFaqAccordion);
+    initFaqAccordion();
+    document.addEventListener('astro:page-load', initFaqAccordion);
+  })();
 </script>
