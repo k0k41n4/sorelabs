@@ -1,23 +1,32 @@
 ---
-// src/components/HowItWorks.astro — 100% Pure Tailwind CSS
+// src/components/HowItWorks.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
 const steps = [
   {
     number: 'STEP 01',
-    title: 'Pilih Micro-Tool',
-    description:
+    titleId: 'Pilih Micro-Tool',
+    titleEn: 'Pick a Micro-Tool',
+    descId:
       'Masuk ke departemen AI yang Anda butuhkan tanpa perlu membuat akun atau mengingat password.',
+    descEn:
+      'Open the AI tool you need directly—no account signups, no passwords to remember.',
   },
   {
     number: 'STEP 02',
-    title: 'Bayar Instan via QRIS',
-    description:
-      'Cukup scan QRIS mulai dari Rp 5.000. Sistem otomatis memverifikasi transaksi dalam hitungan detik.',
+    titleId: 'Bayar Instan via QRIS',
+    titleEn: 'Instant PayPal or QRIS',
+    descId:
+      'Cukup scan QRIS Rp 10.000. Sistem otomatis memverifikasi transaksi dalam hitungan detik.',
+    descEn:
+      'Pay just $1.00 USD via PayPal (or Rp 10.000 via QRIS). Our system verifies instantly in seconds.',
   },
   {
     number: 'STEP 03',
-    title: 'Terima Hasil AI Real-Time',
-    description:
+    titleId: 'Terima Hasil AI Real-Time',
+    titleEn: 'Get Real-Time AI Output',
+    descId:
       'Mesin AI kami langsung memproses input Anda dan menyajikan hasil terstruktur siap pakai.',
+    descEn:
+      'Our AI engine processes your input immediately and delivers clean, ready-to-use results.',
   },
 ];
 ---
@@ -32,7 +41,11 @@ const steps = [
       <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#FF9500] uppercase">
         <span>/ EXECUTION FLOW</span>
       </div>
-      <h2 class="text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl">
+      <h2
+        class="hiw-i18n-text text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl"
+        data-id="CARA KERJA TANPA RIBET"
+        data-en="FRICTIONLESS WORKFLOW"
+      >
         CARA KERJA TANPA RIBET
       </h2>
     </div>
@@ -61,13 +74,21 @@ const steps = [
               </div>
 
               {/* Step Title */}
-              <h3 class="mt-7 text-xl font-extrabold tracking-tight text-cream transition-colors duration-300 group-hover:text-[#FF9500] sm:text-2xl">
-                {step.title}
+              <h3
+                class="hiw-i18n-text mt-7 text-xl font-extrabold tracking-tight text-cream transition-colors duration-300 group-hover:text-[#FF9500] sm:text-2xl"
+                data-id={step.titleId}
+                data-en={step.titleEn}
+              >
+                {step.titleId}
               </h3>
 
               {/* Step Description */}
-              <p class="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">
-                {step.description}
+              <p
+                class="hiw-i18n-text mt-3 text-sm leading-relaxed text-muted sm:text-[15px]"
+                data-id={step.descId}
+                data-en={step.descEn}
+              >
+                {step.descId}
               </p>
             </div>
 
@@ -81,3 +102,30 @@ const steps = [
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    function updateHiwLang(lang) {
+      document.querySelectorAll('.hiw-i18n-text').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) el.textContent = val;
+      });
+    }
+
+    function initHiw() {
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateHiwLang(currentLang);
+    }
+
+    window.removeEventListener('sore:lang', window.__soreHiwLangHandler);
+    window.__soreHiwLangHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateHiwLang(e.detail.lang);
+      }
+    };
+    window.addEventListener('sore:lang', window.__soreHiwLangHandler);
+
+    initHiw();
+    document.addEventListener('astro:page-load', initHiw);
+  })();
+</script>
