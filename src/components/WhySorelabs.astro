@@ -1,23 +1,32 @@
 ---
-// src/components/WhySorelabs.astro — 100% Pure Tailwind CSS
+// src/components/WhySorelabs.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
 const pillars = [
   {
     number: '01',
-    title: 'Pay-Per-Use, Bukan Jebakan Langganan',
-    description:
+    titleId: 'Pay-Per-Use, Bukan Jebakan Langganan',
+    titleEn: 'Pay-Per-Use, No Subscription Traps',
+    descId:
       'Anda hanya membayar untuk hasil yang Anda pakai hari ini. Tidak ada tagihan bulanan tersembunyi.',
+    descEn:
+      'You only pay for the exact output you need today. Zero hidden monthly bills or recurring charges.',
   },
   {
     number: '02',
-    title: 'Satu Alat, Satu Solusi Tajam',
-    description:
+    titleId: 'Satu Alat, Satu Solusi Tajam',
+    titleEn: 'One Tool, One Sharp Outcome',
+    descId:
       'Kami membuang fitur gemuk yang membingungkan. Setiap alat fokus pada satu hasil dengan akurasi maksimal.',
+    descEn:
+      'We strip away bloated features and clutter. Every micro-tool focuses on delivering one result with maximum precision.',
   },
   {
     number: '03',
-    title: 'Infrastruktur Edge Kecepatan Tinggi',
-    description:
+    titleId: 'Infrastruktur Edge Kecepatan Tinggi',
+    titleEn: 'High-Speed Edge Infrastructure',
+    descId:
       'Berjalan di jaringan global Cloudflare dan model Gemini terbaru untuk respons secepat kilat.',
+    descEn:
+      'Powered by Cloudflare’s global edge network and the latest Gemini models for lightning-fast responses.',
   },
 ];
 ---
@@ -32,7 +41,11 @@ const pillars = [
       <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#FF9500] uppercase">
         <span>/ CORE ARCHITECTURE</span>
       </div>
-      <h2 class="text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl">
+      <h2
+        class="why-i18n-text text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl"
+        data-id="KENAPA SORELABS?"
+        data-en="WHY SORELABS?"
+      >
         KENAPA SORELABS?
       </h2>
     </div>
@@ -59,12 +72,20 @@ const pillars = [
                   /{pillar.number}
                 </span>
 
-                <h3 class="mt-6 text-xl font-extrabold leading-snug tracking-tight text-cream transition-colors duration-300 group-hover:text-[#FF9500] sm:text-2xl">
-                  {pillar.title}
+                <h3
+                  class="why-i18n-text mt-6 text-xl font-extrabold leading-snug tracking-tight text-cream transition-colors duration-300 group-hover:text-[#FF9500] sm:text-2xl"
+                  data-id={pillar.titleId}
+                  data-en={pillar.titleEn}
+                >
+                  {pillar.titleId}
                 </h3>
 
-                <p class="mt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
-                  {pillar.description}
+                <p
+                  class="why-i18n-text mt-4 text-sm leading-relaxed text-muted sm:text-[15px]"
+                  data-id={pillar.descId}
+                  data-en={pillar.descEn}
+                >
+                  {pillar.descId}
                 </p>
               </div>
             </div>
@@ -74,3 +95,30 @@ const pillars = [
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    function updateWhyLang(lang) {
+      document.querySelectorAll('.why-i18n-text').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) el.textContent = val;
+      });
+    }
+
+    function initWhy() {
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateWhyLang(currentLang);
+    }
+
+    window.removeEventListener('sore:lang', window.__soreWhyLangHandler);
+    window.__soreWhyLangHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateWhyLang(e.detail.lang);
+      }
+    };
+    window.addEventListener('sore:lang', window.__soreWhyLangHandler);
+
+    initWhy();
+    document.addEventListener('astro:page-load', initWhy);
+  })();
+</script>
