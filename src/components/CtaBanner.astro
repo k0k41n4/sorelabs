@@ -1,5 +1,5 @@
 ---
-// src/components/CtaBanner.astro — 100% Pure Tailwind CSS
+// src/components/CtaBanner.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
 ---
 
 <section aria-label="Mulai Otomasi AI" class="relative px-6 py-12 lg:px-10 lg:py-20">
@@ -24,12 +24,20 @@
           <span>INSTANT DEPLOYMENT</span>
         </div>
 
-        <h2 class="text-3xl font-extrabold tracking-tight text-cream uppercase leading-[0.98] sm:text-5xl lg:text-[54px]">
+        <h2
+          class="cta-i18n-text text-3xl font-extrabold tracking-tight text-cream uppercase leading-[0.98] sm:text-5xl lg:text-[54px]"
+          data-id="SIAP MENCOBA OTOMASI AI PERTAMA ANDA?"
+          data-en="READY TO RUN YOUR FIRST AI AUTOMATION?"
+        >
           SIAP MENCOBA OTOMASI AI PERTAMA ANDA?
         </h2>
 
-        <p class="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-cream/75 sm:text-base lg:text-lg">
-          Mulai dari Rp 5.000. Rasakan kecepatan kecerdasan buatan yang langsung bekerja untuk Anda.
+        <p
+          class="cta-i18n-text mx-auto mt-5 max-w-xl text-sm leading-relaxed text-cream/75 sm:text-base lg:text-lg"
+          data-id="Mulai dari Rp 10.000. Rasakan kecepatan kecerdasan buatan yang langsung bekerja untuk Anda."
+          data-en="Starting at $1.00 USD. Experience lightning-fast AI micro-tools built to deliver instant results."
+        >
+          Mulai dari Rp 10.000. Rasakan kecepatan kecerdasan buatan yang langsung bekerja untuk Anda.
         </p>
 
         <div class="mt-10 flex justify-center">
@@ -40,7 +48,14 @@
             class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-cream px-8 py-4 text-xs font-extrabold tracking-[0.12em] text-[#0B0A09] uppercase transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-[#FF9500] hover:text-[#0B0A09] hover:shadow-[0_14px_34px_-6px_rgba(255,149,0,0.45)] active:translate-y-0"
           >
             <span class="link-roll">
-              <span data-text="BUKA ORACLE.SORELABS.COM">BUKA ORACLE.SORELABS.COM</span>
+              <span
+                class="cta-i18n-roll"
+                data-id="BUKA ORACLE.SORELABS.COM"
+                data-en="LAUNCH ORACLE.SORELABS.COM"
+                data-text="BUKA ORACLE.SORELABS.COM"
+              >
+                BUKA ORACLE.SORELABS.COM
+              </span>
             </span>
             <span
               aria-hidden="true"
@@ -54,3 +69,38 @@
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    function updateCtaLang(lang) {
+      document.querySelectorAll('.cta-i18n-roll').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) {
+          el.textContent = val;
+          el.setAttribute('data-text', val);
+        }
+      });
+
+      document.querySelectorAll('.cta-i18n-text').forEach(function (el) {
+        const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-id');
+        if (val) el.textContent = val;
+      });
+    }
+
+    function initCta() {
+      const currentLang = document.documentElement.dataset.lang || 'id';
+      updateCtaLang(currentLang);
+    }
+
+    window.removeEventListener('sore:lang', window.__soreCtaLangHandler);
+    window.__soreCtaLangHandler = function (e) {
+      if (e && e.detail && e.detail.lang) {
+        updateCtaLang(e.detail.lang);
+      }
+    };
+    window.addEventListener('sore:lang', window.__soreCtaLangHandler);
+
+    initCta();
+    document.addEventListener('astro:page-load', initCta);
+  })();
+</script>
