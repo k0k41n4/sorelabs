@@ -1,93 +1,75 @@
 ---
 // src/components/Ecosystem.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
-const tools = [
+const releases = [
   {
     id: "tiny-oracle",
-    index: "TOOL // 01",
-    name: "Tiny Oracle",
+    index: "RELEASE // 01",
+    name: "Oracle (AI Tarot)",
     domain: "oracle.sorelabs.com",
     category: "live",
     badgeId: "LIVE • RP 10K",
     badgeEn: "LIVE • $1.00 USD",
     descId:
-      "Refleksi keputusan, asmara, dan arah karier berbasis Gemini AI. Pilih kartu, scan QRIS Rp 10.000, hasil langsung muncul di layar.",
+      "Refleksi harian, asmara, dan rasa penasaran berbasis AI. Pilih kartu, scan QRIS Rp 10.000, bacaan langsung muncul tanpa login.",
     descEn:
-      "Gemini AI-powered tarot reflection for decisions, love, and career clarity. Pick your cards, pay $1.00 via PayPal, get instant results.",
-    ctaId: "Buka Tool →",
-    ctaEn: "Launch Tool →",
+      "AI-powered tarot reflection for daily curiosity, love, and clarity. Pull your cards, pay $1.00 via PayPal, get instant results with zero login.",
+    ctaId: "Tarik Kartu →",
+    ctaEn: "Pull Cards →",
     href: "https://oracle.sorelabs.com",
     isLive: true,
     iconType: "tiny-oracle",
   },
   {
     id: "wanbe",
-    index: "TOOL // 02",
+    index: "RELEASE // 02",
     name: "Wanbe",
     domain: "wanbe.sorelabs.com",
     category: "live",
     badgeId: "LIVE • RP 10K",
     badgeEn: "LIVE • $1.00 USD",
     descId:
-      "Ubah 1 ide atau teks mentah jadi Carousel Instagram/TikTok & Pinterest Pin siap posting dalam hitungan detik. Tanpa langganan.",
+      "Mesin studio buat ngubah 1 pikiran atau teks mentah jadi Carousel hitam-putih 1080×1080 & Pinterest Pin siap tayang dalam hitungan detik.",
     descEn:
-      "Turn 1 idea or raw notes into ready-to-post Instagram/LinkedIn Carousels & Pinterest Pins in seconds. No subscriptions.",
-    ctaId: "Buka Tool →",
-    ctaEn: "Launch Tool →",
+      "Studio engine that turns 1 raw thought into sharp black-and-white 1080×1080 Carousels & Pinterest Pins in seconds. No subscriptions.",
+    ctaId: "Buka Wanbe →",
+    ctaEn: "Open Wanbe →",
     href: "https://wanbe.sorelabs.com",
     isLive: true,
     iconType: "wanbe",
   },
   {
-    id: "career-craft",
-    index: "TOOL // 03",
-    name: "Career Craft",
-    domain: "cv.sorelabs.com",
+    id: "esapick",
+    index: "RELEASE // 03",
+    name: "Esapick",
+    domain: "esapick.com",
     category: "upcoming",
     badgeId: "IN DEV",
     badgeEn: "IN DEV",
     descId:
-      "Rapihin CV standar ATS dan bikin surat lamaran kerja tanpa ribet dalam hitungan detik.",
+      "Bingung mau ke mana atau ngapain? Biar Esapick nentuin pilihan dan destinasi spontan lo dalam hitungan detik.",
     descEn:
-      "Polish ATS-friendly resumes and craft tailored cover letters effortlessly in seconds.",
+      "Overthinking where to go next? Let Esapick pick your next spontaneous destination in seconds.",
     ctaId: "Segera Hadir",
     ctaEn: "Coming Soon",
     href: null,
     isLive: false,
-    iconType: "career-craft",
-  },
-  {
-    id: "research-craft",
-    index: "TOOL // 04",
-    name: "Research Craft",
-    domain: "research.sorelabs.com",
-    category: "upcoming",
-    badgeId: "IN DEV",
-    badgeEn: "IN DEV",
-    descId:
-      "Bantu rangkum literatur akademik dan susun struktur riset kuantitatif lebih cepat.",
-    descEn:
-      "Synthesize academic literature and structure quantitative research workflows faster.",
-    ctaId: "Segera Hadir",
-    ctaEn: "Coming Soon",
-    href: null,
-    isLive: false,
-    iconType: "research-craft",
+    iconType: "esapick",
   },
 ];
 
 const filters = [
-  { key: "all", labelId: "SEMUA", labelEn: "ALL", count: tools.length },
+  { key: "all", labelId: "SEMUA", labelEn: "ALL", count: releases.length },
   {
     key: "live",
     labelId: "LIVE",
     labelEn: "LIVE",
-    count: tools.filter((d) => d.category === "live").length,
+    count: releases.filter((d) => d.category === "live").length,
   },
   {
     key: "upcoming",
     labelId: "SEGERA HADIR",
     labelEn: "COMING SOON",
-    count: tools.filter((d) => d.category === "upcoming").length,
+    count: releases.filter((d) => d.category === "upcoming").length,
   },
 ];
 ---
@@ -103,33 +85,33 @@ const filters = [
         <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#FF9500] uppercase">
           <span
             class="eco-i18n-text"
-            data-id="/ KOLEKSI TOOLS"
-            data-en="/ TOOLS DIRECTORY"
+            data-id="/ RILISAN STUDIO"
+            data-en="/ STUDIO RELEASES"
           >
-            / KOLEKSI TOOLS
+            / RILISAN STUDIO
           </span>
         </div>
         <h2
           class="eco-i18n-text text-3xl font-extrabold tracking-tight text-cream uppercase sm:text-4xl lg:text-5xl"
-          data-id="DAFTAR TOOLS AI"
-          data-en="AI TOOLS DIRECTORY"
+          data-id="RILISAN SORELABS"
+          data-en="SORELABS RELEASES"
         >
-          DAFTAR TOOLS AI
+          RILISAN SORELABS
         </h2>
         <p
           class="eco-i18n-text mt-4 text-sm leading-relaxed text-muted sm:text-base"
-          data-id="Setiap subdomain dibuat sebagai alat praktis terpisah buat beresin satu masalah spesifik."
-          data-en="Each subdomain is built as a dedicated micro-tool designed to solve one specific problem fast."
+          data-id="Setiap rilisan dibuat sebagai pengalaman interaktif yang cepat, tanpa login, dan langsung terasa."
+          data-en="Each release is crafted as a fast, interactive experience—zero login, instant curiosity."
         >
-          Setiap subdomain dibuat sebagai alat praktis terpisah buat beresin
-          satu masalah spesifik.
+          Setiap rilisan dibuat sebagai pengalaman interaktif yang cepat, tanpa
+          login, dan langsung terasa.
         </p>
       </div>
 
       <!-- Filter Tabs -->
       <div
         role="tablist"
-        aria-label="Filter Tools AI"
+        aria-label="Filter Rilisan Sorelabs"
         class="inline-flex w-fit flex-wrap items-center gap-1.5 rounded-xl border border-obsidian-border bg-obsidian-card p-1.5"
       >
         {filters.map((tab, idx) => (
@@ -167,12 +149,12 @@ const filters = [
       </div>
     </div>
 
-    <!-- 4 Product Cards Grid -->
+    <!-- Product Cards Grid -->
     <div
       id="ecosystem-grid"
-      class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2"
+      class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
     >
-      {tools.map((tool, index) => (
+      {releases.map((tool, index) => (
         <article
           data-category={tool.category}
           data-delay={index * 100}
@@ -274,26 +256,20 @@ const filters = [
                   />
                 )}
 
-                {tool.iconType === "career-craft" && (
-                  <img
-                    src="/careercraft.png"
-                    alt="Career Craft Logo"
-                    width="44"
-                    height="44"
-                    loading="lazy"
-                    class="h-11 w-11 rounded-full object-contain"
-                  />
-                )}
-
-                {tool.iconType === "research-craft" && (
-                  <img
-                    src="/researchcraft.png"
-                    alt="Research Craft Logo"
-                    width="44"
-                    height="44"
-                    loading="lazy"
-                    class="h-11 w-11 rounded-full object-contain"
-                  />
+                {tool.iconType === "esapick" && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-7 w-7 text-[#FF9500]"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
                 )}
               </div>
 
