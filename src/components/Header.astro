@@ -1,9 +1,9 @@
 ---
 // src/components/Header.astro — 100% Pure Tailwind CSS + Bilingual ID/EN
 const navLinks = [
-  { id: 'EKOSISTEM', en: 'ECOSYSTEM', href: '/#ecosystem', sectionId: 'ecosystem' },
-  { id: 'CARA KERJA', en: 'HOW IT WORKS', href: '/#how-it-works', sectionId: 'how-it-works' },
-  { id: 'KENAPA KAMI', en: 'WHY US', href: '/#why-sorelabs', sectionId: 'why-sorelabs' },
+  { id: 'RILISAN', en: 'RELEASES', href: '/#ecosystem', sectionId: 'ecosystem' },
+  { id: 'CARA MAIN', en: 'HOW IT PLAYS', href: '/#how-it-works', sectionId: 'how-it-works' },
+  { id: 'TENTANG', en: 'ABOUT', href: '/#why-sorelabs', sectionId: 'why-sorelabs' },
   { id: 'FAQ', en: 'FAQ', href: '/#faq', sectionId: 'faq' },
 ];
 ---
@@ -197,7 +197,7 @@ const navLinks = [
         <span
           class="header-i18n-text"
           data-id="COBA TAROT AI — RP 10.000"
-          data-en="TRY TAROT AI — $1.00 USD"
+          data-en="TRY TAROT AI — $1.99 USD"
         >
           COBA TAROT AI — RP 10.000
         </span>
@@ -254,7 +254,6 @@ const navLinks = [
 
       if (!header) return;
 
-      // Bind tombol toggle bahasa ID | EN
       document.querySelectorAll('.sore-lang-btn').forEach(function (btn) {
         btn.onclick = function () {
           const next = btn.getAttribute('data-lang-btn');
